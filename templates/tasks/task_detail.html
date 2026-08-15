@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}{{ task.title }} - TaskHive{% endblock %}
+
+{% block content %}
+    <div class="detail-box">
+        <span class="badge">{{ task.category }}</span>
+        <span class="badge status-{{ task.status }}">{{ task.status }}</span>
+
+        <h1>{{ task.title }}</h1>
+        <div class="task-meta">
+            Posted by {{ task.created_by.username }} &middot; {{ task.created_at|date:"M d, Y" }}
+        </div>
+
+        <p>{{ task.description|linebreaks }}</p>
+        <div class="budget">Budget: ${{ task.budget }}</div>
+
+        {% if task.status == 'Assigned' and task.assigned_to %}
+            <p><strong>Assigned to:</strong> {{ task.assigned_to.username }}</p>
+        {% endif %}
+
+        {% if task.ai_risk_assessment %}
+            <div class="ai-box">
+                <h4>🤖 AI Project Risk Assessment</h4>
+                {{ task.ai_risk_assessment }}
+            </div>
+        {% endif %}
+
+        {% if is_owner %}
+            <p><a href="{% url 'task_bids' task.pk %}" class="btn">View Bids ({{ task.bids.count }})</a></p>
+
+        {% elif user.is_authenticated and task.status == 'Open' %}
+            {% if user_has_bid %}
+                <p>✅ You already placed a bid on this task.</p>
+            {% else %}
+                <div class="contract-notice">
+                    ⚠️ You are about to bid on this project. Ensure you can deliver before the deadline.
+                </div>
+                <a href="{% url 'place_bid' task.pk %}" class="btn">Place a Bid</a>
+            {% endif %}
+
+        {% elif not user.is_authenticated %}
+            <p><a href="{% url 'login' %}">Log in</a> to place a bid on this task.</p>
+        {% endif %}
+    </div>
+{% endblock %}

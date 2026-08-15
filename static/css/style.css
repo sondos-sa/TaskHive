@@ -1,0 +1,261 @@
+:root {
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --bg: #f4f6fb;
+  --card-bg: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #d97706;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+a { text-decoration: none; color: var(--primary); }
+a:hover { color: var(--primary-dark); }
+
+/* -------------------- NAVBAR -------------------- */
+.navbar {
+  background: #111827;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.navbar .brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.navbar nav a {
+  color: #d1d5db;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.navbar nav a:hover { color: #fff; }
+
+.navbar nav a.btn-post {
+  background: var(--primary);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+}
+
+.navbar nav a.btn-post:hover { background: var(--primary-dark); color: #fff; }
+
+.logout-btn {
+  background: none;
+  border: none;
+  color: #d1d5db;
+  font-weight: 500;
+  font-size: 1rem;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s ease;
+}
+
+.logout-btn:hover { color: #fff; }
+
+/* -------------------- LAYOUT -------------------- */
+.container {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+.page-title, h1 {
+  font-size: 1.8rem;
+  margin-bottom: 1.2rem;
+  color: var(--text);
+}
+
+/* -------------------- MESSAGES -------------------- */
+.messages {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem 0;
+}
+
+.messages li {
+  padding: 0.8rem 1.1rem;
+  border-radius: 8px;
+  margin-bottom: 0.6rem;
+  font-weight: 500;
+  border-left: 4px solid transparent;
+}
+
+.messages .success {
+  background: #dcfce7;
+  color: var(--success);
+  border-left-color: var(--success);
+}
+
+.messages .error {
+  background: #fee2e2;
+  color: var(--danger);
+  border-left-color: var(--danger);
+}
+
+/* -------------------- CARDS -------------------- */
+.task-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 1.1rem;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.task-card:hover {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+}
+
+.task-card h3 { margin: 0.4rem 0 0.4rem 0; font-size: 1.2rem; }
+
+.task-meta {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-bottom: 0.5rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #e0e7ff;
+  color: var(--primary-dark);
+  margin-right: 0.4rem;
+}
+
+.badge.status-Open { background: #dcfce7; color: var(--success); }
+.badge.status-Assigned { background: #fef3c7; color: var(--warning); }
+.badge.status-Completed { background: #e5e7eb; color: var(--muted); }
+
+.budget {
+  font-weight: 700;
+  color: var(--success);
+  font-size: 1.05rem;
+  margin-top: 0.5rem;
+}
+
+/* -------------------- FORMS -------------------- */
+form p { margin-bottom: 1.1rem; }
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--text);
+}
+
+input[type=text], input[type=email], input[type=password],
+input[type=number], select, textarea {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
+}
+
+textarea { resize: vertical; min-height: 100px; }
+
+button, .btn {
+  display: inline-block;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 0.65rem 1.3rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+button:hover, .btn:hover { background: var(--primary-dark); color: #fff; }
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-outline:hover { background: var(--primary); color: #fff; }
+
+/* -------------------- DETAIL BOX (task detail, forms pages) -------------------- */
+.detail-box {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+.contract-notice {
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  color: #9a3412;
+  padding: 1rem 1.2rem;
+  border-radius: 8px;
+  margin: 1.2rem 0;
+  font-weight: 500;
+}
+
+.ai-box {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-left: 4px solid var(--primary);
+  padding: 1rem 1.2rem;
+  border-radius: 8px;
+  margin: 1.2rem 0;
+  white-space: pre-line;
+}
+
+.ai-box h4 { margin-top: 0; color: var(--primary-dark); }
+
+/* -------------------- BID LIST -------------------- */
+.bid-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 0;
+}
+
+.bid-row:last-child { border-bottom: none; }
+
+.bid-row p { margin: 0.3rem 0 0 0; color: var(--muted); }

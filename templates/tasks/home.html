@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Open Tasks</h1>
+{% for task in tasks %}
+    <p><a href="{% url 'task_detail' task.pk %}">{{ task.title }}</a> - ${{ task.budget }}</p>
+{% empty %}
+    <p>No open tasks yet.</p>
+{% endfor %}
+{% endblock %}               

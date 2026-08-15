@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Bids on "{{ task.title }}"</h1>
+{% for bid in bids %}
+    <p>{{ bid.freelancer.username }} - ${{ bid.amount }} - {{ bid.message }}
+    <a href="{% url 'choose_winner' task.pk bid.id %}">Choose</a></p>
+{% empty %}
+    <p>No bids yet.</p>
+{% endfor %}
+{% endblock %}
