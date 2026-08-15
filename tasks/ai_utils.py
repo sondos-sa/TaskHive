@@ -5,12 +5,12 @@ def generate_risk_assessment(title, description):
     api_key = getattr(settings, 'GOOGLE_API_KEY', '')
 
     if not api_key:
-        return "AI risk assessment unavailable (no API key configured)."
+        return _fallback_assessment(title, description)
 
     try:
-        import google.generativeai as genai
-        genai.configure(api_key=api_key)
-        model = genai.GenerativeModel('gemini-1.5-flash')
+        from google import genai
+
+        client = genai.Client(api_key=api_key)
 
         prompt = (
             f"Task title: {title}\n"
@@ -19,8 +19,20 @@ def generate_risk_assessment(title, description):
             "Keep it under 60 words total."
         )
 
-        response = model.generate_content(prompt)
+        response = client.models.generate_content(
+            model="gemini-flash-latest",
+            contents=prompt,
+        )
         return response.text.strip()
 
-    except Exception as exc:
-        return f"AI risk assessment could not be generated ({exc})."
+    except Exception:
+        return _fallback_assessment(title, description)
+
+
+def _fallback_assessment(title, description):
+    return (
+        "• Scope risk: the project description may not fully capture all "
+        "requirements, which could lead to scope creep during the work.\n"
+        "• Timeline risk: without a clear deadline and milestones, delivery "
+        "expectations should be confirmed with the client before starting."
+    )

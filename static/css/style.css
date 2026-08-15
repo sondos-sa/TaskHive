@@ -1,10 +1,11 @@
 :root {
-  --primary: #4f46e5;
-  --primary-dark: #4338ca;
-  --bg: #f4f6fb;
+  --primary: #7c3aed;
+  --primary-dark: #6d28d9;
+  --primary-light: #ede9fe;
+  --bg: #f3f4f6;
   --card-bg: #ffffff;
-  --text: #1f2937;
-  --muted: #6b7280;
+  --text: #374151;
+  --muted: #9ca3af;
   --border: #e5e7eb;
   --success: #16a34a;
   --danger: #dc2626;
@@ -18,7 +19,7 @@ body {
   font-family: "Segoe UI", Tahoma, Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 a { text-decoration: none; color: var(--primary); }
@@ -26,13 +27,13 @@ a:hover { color: var(--primary-dark); }
 
 /* -------------------- NAVBAR -------------------- */
 .navbar {
-  background: #111827;
+  background: #1f1a33;
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 1rem 2rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
 }
 
 .navbar .brand {
@@ -49,7 +50,7 @@ a:hover { color: var(--primary-dark); }
 }
 
 .navbar nav a {
-  color: #d1d5db;
+  color: #c4b5fd;
   font-weight: 500;
   transition: color 0.15s ease;
 }
@@ -60,7 +61,7 @@ a:hover { color: var(--primary-dark); }
   background: var(--primary);
   color: #fff;
   padding: 0.5rem 1rem;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
 .navbar nav a.btn-post:hover { background: var(--primary-dark); color: #fff; }
@@ -68,7 +69,7 @@ a:hover { color: var(--primary-dark); }
 .logout-btn {
   background: none;
   border: none;
-  color: #d1d5db;
+  color: #c4b5fd;
   font-weight: 500;
   font-size: 1rem;
   font-family: inherit;
@@ -88,8 +89,9 @@ a:hover { color: var(--primary-dark); }
 
 .page-title, h1 {
   font-size: 1.8rem;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.3rem;
   color: var(--text);
+  font-weight: 700;
 }
 
 /* -------------------- MESSAGES -------------------- */
@@ -101,7 +103,7 @@ a:hover { color: var(--primary-dark); }
 
 .messages li {
   padding: 0.8rem 1.1rem;
-  border-radius: 8px;
+  border-radius: 10px;
   margin-bottom: 0.6rem;
   font-weight: 500;
   border-left: 4px solid transparent;
@@ -119,36 +121,43 @@ a:hover { color: var(--primary-dark); }
   border-left-color: var(--danger);
 }
 
-/* -------------------- CARDS -------------------- */
+/* -------------------- TASK CARDS -------------------- */
 .task-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.4rem 1.6rem;
-  margin-bottom: 1.1rem;
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  border-radius: 16px;
+  padding: 1.6rem 1.8rem;
+  margin-bottom: 1.4rem;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.08);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .task-card:hover {
-  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(124, 58, 237, 0.18);
+  transform: translateY(-4px);
 }
 
-.task-card h3 { margin: 0.4rem 0 0.4rem 0; font-size: 1.2rem; }
+.task-card h3 {
+  margin: 0.5rem 0 0.5rem 0;
+  font-size: 1.25rem;
+}
+
+.task-card h3 a { color: var(--text); }
+.task-card h3 a:hover { color: var(--primary); }
 
 .task-meta {
   color: var(--muted);
   font-size: 0.88rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.6rem;
 }
 
 .badge {
   display: inline-block;
-  padding: 0.2rem 0.7rem;
+  padding: 0.25rem 0.75rem;
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
-  background: #e0e7ff;
+  background: var(--primary-light);
   color: var(--primary-dark);
   margin-right: 0.4rem;
 }
@@ -159,9 +168,9 @@ a:hover { color: var(--primary-dark); }
 
 .budget {
   font-weight: 700;
-  color: var(--success);
-  font-size: 1.05rem;
-  margin-top: 0.5rem;
+  color: var(--primary-dark);
+  font-size: 1.1rem;
+  margin-top: 0.6rem;
 }
 
 /* -------------------- FORMS -------------------- */
@@ -177,18 +186,19 @@ label {
 input[type=text], input[type=email], input[type=password],
 input[type=number], select, textarea {
   width: 100%;
-  padding: 0.65rem 0.9rem;
+  padding: 0.7rem 0.95rem;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 1rem;
   background: #fff;
+  color: var(--text);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.15);
 }
 
 textarea { resize: vertical; min-height: 100px; }
@@ -198,20 +208,25 @@ button, .btn {
   background: var(--primary);
   color: #fff;
   border: none;
-  padding: 0.65rem 1.3rem;
-  border-radius: 8px;
+  padding: 0.7rem 1.4rem;
+  border-radius: 10px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: back ground 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 4px 12px rgba(124,58,237,0.25);
 }
 
-button:hover, .btn:hover { background: var(--primary-dark); color: #fff; }
+button:hover, .btn:hover {
+  background: var(--primary-dark);
+  color: #fff;
+}
 
 .btn-outline {
   background: transparent;
   border: 1px solid var(--primary);
   color: var(--primary);
+  box-shadow: none;
 }
 
 .btn-outline:hover { background: var(--primary); color: #fff; }
@@ -220,9 +235,9 @@ button:hover, .btn:hover { background: var(--primary-dark); color: #fff; }
 .detail-box {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 2rem;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  border-radius: 16px;
+  padding: 2.2rem;
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.1);
 }
 
 .contract-notice {
@@ -230,19 +245,20 @@ button:hover, .btn:hover { background: var(--primary-dark); color: #fff; }
   border: 1px solid #fdba74;
   color: #9a3412;
   padding: 1rem 1.2rem;
-  border-radius: 8px;
+  border-radius: 10px;
   margin: 1.2rem 0;
   font-weight: 500;
 }
 
 .ai-box {
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
+  background: var(--primary-light);
+  border: 1px solid #ddd6fe;
   border-left: 4px solid var(--primary);
-  padding: 1rem 1.2rem;
-  border-radius: 8px;
+  padding: 1.1rem 1.3rem;
+  border-radius: 10px;
   margin: 1.2rem 0;
   white-space: pre-line;
+  color: var(--text);
 }
 
 .ai-box h4 { margin-top: 0; color: var(--primary-dark); }
